@@ -2,7 +2,7 @@
 	import { getUsers } from "#lib/api/admin.remote.js";
 	import { createNewClip } from "#lib/api/ttcore/clips.remote.js";
 	import { getProfiles } from "#lib/api/ttcore/profiles.remote.js";
-	import { autoAnimate } from "#lib/attachments/auto-animate.svelte.js";
+	import { autoAnimate } from "@formkit/auto-animate/svelte";
 	import InputErrors from "#lib/components/form/input-errors.svelte";
 	import { ButtonGroup } from "#lib/components/ui/button-group/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
@@ -114,9 +114,11 @@
 
 			<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
 				<div class="space-y-2">
-					<Label class={["text-xs font-medium", !!form.fields.title.issues() && "text-destructive"]}
-						>title</Label
+					<Label
+						class={["text-xs font-medium", !!form.fields.title.issues() && "text-destructive"]}
 					>
+						title
+					</Label>
 					<Input
 						{...form.fields.title.as("text")}
 						aria-errormessage="{form.fields.title.as('text').name}-error"
@@ -131,9 +133,9 @@
 				</div>
 
 				<div class="space-y-2">
-					<Label class={["text-xs font-medium", !!form.fields.url.issues() && "text-destructive"]}
-						>direct link to a video</Label
-					>
+					<Label class={["text-xs font-medium", !!form.fields.url.issues() && "text-destructive"]}>
+						direct link to a video
+					</Label>
 					<Input
 						{...form.fields.url.as("url")}
 						aria-errormessage="{form.fields.url.as('url').name}-error"
@@ -149,9 +151,9 @@
 			</div>
 
 			<div class="space-y-2">
-				<Label class={["text-xs font-medium", !!form.fields.note.issues() && "text-destructive"]}
-					>note (optional)</Label
-				>
+				<Label class={["text-xs font-medium", !!form.fields.note.issues() && "text-destructive"]}>
+					note (optional)
+				</Label>
 				<Textarea
 					{...form.fields.note.as("text")}
 					aria-errormessage="{form.fields.note.as('text').name}-error"

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { createMusicId } from "#lib/api/music.remote.js";
-	import { autoAnimate } from "#lib/attachments/auto-animate.svelte.js";
+	import { autoAnimate } from "@formkit/auto-animate/svelte";
 	import InputErrors from "#lib/components/form/input-errors.svelte";
 	import { ButtonGroup } from "#lib/components/ui/button-group/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
@@ -89,9 +89,9 @@
 			</div>
 			<br />
 			<div>
-				<Label class={[!!form.fields.robloxId.issues() && "text-destructive", "pb-2"]}
-					>roblox id</Label
-				>
+				<Label class={[!!form.fields.robloxId.issues() && "text-destructive", "pb-2"]}>
+					roblox id
+				</Label>
 				<Input
 					{...form.fields.robloxId.as("text")}
 					aria-errormessage="{form.fields.robloxId.as('text').name}-error"
