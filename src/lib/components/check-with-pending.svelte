@@ -11,6 +11,8 @@
 	let { pending, ...restProps }: Props = $props();
 
 	const permix = usePermix();
+
+	$inspect(permix.isReady);
 </script>
 
 {#if !permix.isReady}

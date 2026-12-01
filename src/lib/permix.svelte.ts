@@ -9,17 +9,10 @@ export const [getPermix, setPermix] = createContext<Permix<PermissionsDefinition
 const contextProxy = new Proxy({} as Permix<PermissionsDefinition>, {
 	get(_, prop) {
 		const instance = getPermix();
-		if (!instance) {
-			throw new Error("permix context is missing");
-		}
-
-		const value = (instance as any)[prop];
+		const value = Reflect.get(instance, prop, instance);
 		return typeof value === "function" ? value.bind(instance) : value;
 	}
 });
 
 export const { Check } = createComponents<PermissionsDefinition>(contextProxy);
-
-export function usePermix() {
-	return libUsePermix(contextProxy);
-}
+export const usePermix = () => libUsePermix(contextProxy);
