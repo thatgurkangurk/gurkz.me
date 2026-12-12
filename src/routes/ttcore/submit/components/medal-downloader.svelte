@@ -9,6 +9,50 @@
 	import { toErrors } from "#lib/utils/to-errors.js";
 
 	import { Download, LoaderCircle } from "@lucide/svelte";
+
+	let saving = $state(false);
+	let lastTriggeredUrl = $state<string | null>(null);
+
+	async function triggerMp4Download(downloadUrl: string, filename: string) {
+		saving = true;
+		try {
+			const res = await fetch(downloadUrl);
+			if (!res.ok) {
+				throw new Error("download failed");
+			}
+
+			const blob = await res.blob();
+			const blobUrl = URL.createObjectURL(blob);
+
+			const anchor = document.createElement("a");
+			anchor.href = blobUrl;
+			anchor.download = filename;
+			document.body.appendChild(anchor);
+			anchor.click();
+			anchor.remove();
+
+			setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+		} catch {
+			const anchor = document.createElement("a");
+			anchor.href = downloadUrl;
+			anchor.download = filename;
+			anchor.target = "_blank";
+			anchor.rel = "noopener noreferrer";
+			document.body.appendChild(anchor);
+			anchor.click();
+			anchor.remove();
+		} finally {
+			saving = false;
+		}
+	}
+
+	$effect(() => {
+		const result = medalDownloader.result;
+		if (!result?.downloadUrl || result.downloadUrl === lastTriggeredUrl) return;
+
+		lastTriggeredUrl = result.downloadUrl;
+		void triggerMp4Download(result.downloadUrl, result.filename);
+	});
 </script>
 
 <form
@@ -34,12 +78,12 @@
 
 		<Button
 			type="submit"
-			disabled={!!medalDownloader.pending}
+			disabled={!!medalDownloader.pending || saving}
 			class="h-10 shrink-0 gap-2 rounded-l-none px-5"
 		>
-			{#if medalDownloader.pending}
+			{#if medalDownloader.pending || saving}
 				<LoaderCircle class="h-4 w-4 animate-spin" />
-				<span>downloading...</span>
+				<span>{saving ? "saving mp4..." : "downloading..."}</span>
 			{:else}
 				<Download class="h-4 w-4" />
 				<span>download</span>

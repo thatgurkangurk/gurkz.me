@@ -117,14 +117,15 @@
 	<Card.Header class="pb-4">
 		<Card.Title class="text-base font-semibold">video upload</Card.Title>
 		<Card.Description>
-			upload mp4 files to generate a shareable url. max file size 30mb.
+			upload mp4 files to generate a shareable url. max file size 70mb.
 		</Card.Description>
 	</Card.Header>
 
 	<Card.Content class="space-y-4">
 		<FileDropZone.Root
 			{onUpload}
-			maxFileSize={30 * FileDropZone.MEGABYTE}
+			{onFileRejected}
+			maxFileSize={70 * FileDropZone.MEGABYTE}
 			fileCount={files.length}
 			maxFiles={1}
 			accept="video/*"
@@ -134,8 +135,10 @@
 					<FilmIcon class="size-6 text-muted-foreground" />
 					<p class="text-xs text-muted-foreground">
 						drag & drop your video here, or <span
-							class="font-medium text-foreground underline underline-offset-2">browse</span
+							class="font-medium text-foreground underline underline-offset-2"
 						>
+							browse
+						</span>
 					</p>
 				</div>
 			</FileDropZone.Trigger>
@@ -215,8 +218,10 @@
 					href="https://www.videotourl.com"
 					target="_blank"
 					rel="noreferrer"
-					class="underline underline-offset-2 hover:text-foreground">videotourl.com</a
+					class="underline underline-offset-2 hover:text-foreground"
 				>
+					videotourl.com
+				</a>
 			</p>
 		</Card.Footer>
 	{/if}

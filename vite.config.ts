@@ -17,7 +17,7 @@ export default defineConfig({
 			adapter: adapter(),
 
 			csrf: {
-				trustedOrigins: ["https://www.gurkz.me", "https://gurkz.me"]
+				trustedOrigins: ["https://www.gurkz.me", "https://gurkz.me", "https://preview.gurkz.me"]
 			},
 
 			experimental: {
@@ -28,10 +28,6 @@ export default defineConfig({
 				experimental: {
 					async: true
 				}
-			},
-
-			paths: {
-				origin: "https://www.gurkz.me"
 			}
 		})
 	],
