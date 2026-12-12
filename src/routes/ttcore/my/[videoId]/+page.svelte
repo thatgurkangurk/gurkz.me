@@ -29,7 +29,7 @@
 	titleTemplate="%s - gurkan's website"
 />
 
-<div class="flex max-w-2xl flex-col gap-6">
+<div class="flex flex-col gap-6">
 	<Breadcrumb>
 		<BreadcrumbList>
 			<BreadcrumbItem>
@@ -56,15 +56,11 @@
 		my submissions for {videoDetails.title}
 	</h1>
 
-	<section class="flex flex-col gap-3">
-		<div class="w-full py-4">
-			<div
-				class="grid w-full grid-cols-1 gap-8 transition-all duration-300 ease-out sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
-			>
-				{#each await getMyClipsForVideo({ videoId: params.videoId }) as clip (clip.id)}
-					<ClipCard {clip} />
-				{/each}
-			</div>
-		</div>
+	<section
+		class="grid w-full grid-cols-1 gap-8 transition-all duration-300 ease-out sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+	>
+		{#each await getMyClipsForVideo({ videoId: params.videoId }) as clip (clip.id)}
+			<ClipCard {clip} />
+		{/each}
 	</section>
 </div>

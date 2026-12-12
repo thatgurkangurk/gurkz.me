@@ -43,21 +43,23 @@
 	<h1 class="text-3xl font-bold tracking-tight lowercase md:text-4xl">traitor town core</h1>
 
 	<div class="grid grid-cols-2 gap-4">
-		<Card class="flex h-full w-full flex-col justify-between">
-			<CardHeader>
-				<CardTitle class="flex items-center gap-2 lowercase">
-					<CircleUserRound class="size-4" />
-					my submissions
-				</CardTitle>
-				<CardDescription class="lowercase">check out your submissions here</CardDescription>
-			</CardHeader>
-			<CardFooter>
-				<Button href="/ttcore/my" variant="outline" class="gap-2 lowercase">
-					my submissions
-					<ArrowRight class="size-4" />
-				</Button>
-			</CardFooter>
-		</Card>
+		<Check path="ttcore.submit">
+			<Card class="flex h-full w-full flex-col justify-between">
+				<CardHeader>
+					<CardTitle class="flex items-center gap-2 lowercase">
+						<CircleUserRound class="size-4" />
+						my submissions
+					</CardTitle>
+					<CardDescription class="lowercase">check out your submissions here</CardDescription>
+				</CardHeader>
+				<CardFooter>
+					<Button href="/ttcore/my" variant="outline" class="gap-2 lowercase">
+						my submissions
+						<ArrowRight class="size-4" />
+					</Button>
+				</CardFooter>
+			</Card>
+		</Check>
 
 		<Check path="ttcore.manage">
 			<Card class="flex h-full w-full flex-col justify-between">
