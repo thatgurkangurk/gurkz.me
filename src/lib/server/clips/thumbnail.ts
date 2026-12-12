@@ -53,7 +53,7 @@ async function resolveClip(
 }
 
 function fetchThumbnailApi(videoUrl: string): ResultAsync<Buffer, Error> {
-	const apiUrl = `https://thumbnail.gurkz.me/api/thumbnail?videoUrl=${encodeURIComponent(videoUrl)}`;
+	const apiUrl = `https://api.gurkz.me/api/thumbnail?videoUrl=${encodeURIComponent(videoUrl)}`;
 
 	return ResultAsync.fromPromise(
 		fetch(apiUrl, {
