@@ -1,10 +1,9 @@
-import { gurkanOnlyApiKeyGuard } from "#lib/api/server-utils.server.js";
 import { db } from "#lib/server/db/index.js";
 
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async (ev) => {
-	await gurkanOnlyApiKeyGuard(ev.request.headers.get("x-api-key") || "");
+	console.log("req");
 
 	const allVideos = await db.query.video.findMany({
 		orderBy: {

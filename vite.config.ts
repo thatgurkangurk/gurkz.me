@@ -31,6 +31,10 @@ export default defineConfig({
 			}
 		})
 	],
+	server: {
+		host: true,
+		allowedHosts: ["host.docker.internal"]
+	},
 	build: {},
 	devtools: { apply: "serve", clientAuth: true }
 });

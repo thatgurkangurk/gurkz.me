@@ -41,5 +41,8 @@ export const variables = defineEnvVars({
 	},
 	THUMBNAIL_TOKEN: {
 		schema: skipInCI(z.string())
+	},
+	TTCORE_TOKEN: {
+		schema: skipInCI(z.string())
 	}
 });

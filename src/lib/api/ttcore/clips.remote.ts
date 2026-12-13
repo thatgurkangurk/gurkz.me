@@ -1,11 +1,10 @@
+import { submitAsUser } from "#lib/features/ttcore/submit.js";
 import { ClipTitleSchema, CreateNewClipArgs, UpdateClipArgs } from "#lib/schemas/clip.js";
 import { SongsSchema } from "#lib/schemas/song.js";
 import { db } from "#lib/server/db/index.js";
 import { clip } from "#lib/server/db/schema/clip.js";
 
-import * as env from "$app/env/private";
 import { command, form } from "$app/server";
-import { EmbedBuilder } from "@discordjs/builders";
 import { error, invalid } from "@sveltejs/kit";
 import { and, eq } from "drizzle-orm";
 import * as z from "zod/v4";
@@ -13,62 +12,13 @@ import * as z from "zod/v4";
 import { ttcoreAdminOnlyGuard as adminOnlyGuard, authGuard } from "./utils.js";
 import { getClipsForVideo, getMyClipsForVideo } from "./videos.remote.js";
 
-type Video = {
-	title: string;
-	id: string;
-	createdAt: Date;
-	submissionsOpen: boolean;
-};
-
-function createClipSubmittedEmbed(
-	clip: z.infer<typeof CreateNewClipArgs>,
-	video: Video,
-	authorName: string,
-	overridden: { user: boolean; profile: boolean }
-) {
-	const embed = new EmbedBuilder();
-
-	embed.setTitle(`new clip for ${video.title}`);
-	embed.setDescription(clip.title);
-	embed.addFields([
-		{
-			name: "author",
-			value: authorName
-		},
-		{
-			name: "overriden user",
-			value: overridden.user ? "yes" : "no"
-		},
-		{
-			name: "overriden profile",
-			value: overridden.profile ? "yes" : "no"
-		}
-	]);
-
-	embed.setTimestamp();
-	embed.setColor(0x7289da);
-
-	return embed;
-}
-
 export const createNewClip = form(CreateNewClipArgs, async (data) => {
 	console.table(data);
 
 	const { user } = authGuard();
 
-	const queriedVideo = await db.query.video.findFirst({
-		where: {
-			id: data.videoId
-		}
-	});
-
-	if (!queriedVideo?.submissionsOpen)
-		invalid("sorry, but submissions are not open at the moment. check back later !");
-
 	const isOverridingUserId = user.admin && data.userOverride != undefined;
-
 	const createdById = isOverridingUserId ? data.userOverride : user.id;
-
 	const isOverridingProfile = user.admin && data.profileOverride != undefined;
 
 	if (!createdById) {
@@ -78,31 +28,23 @@ export const createNewClip = form(CreateNewClipArgs, async (data) => {
 	console.log("Overriding user id:", isOverridingUserId);
 	console.log("createdById:", createdById);
 
-	await db.insert(clip).values({
-		createdById,
-		url: data.url,
-		videoId: data.videoId,
-		title: data.title,
-		overriddenProfileDataId: isOverridingProfile ? data.profileOverride : null,
-		songs: data.songs,
-		note: data.note
+	const result = await submitAsUser(createdById, data, {
+		authorName: user.name,
+		overridden: {
+			user: isOverridingUserId,
+			profile: isOverridingProfile
+		}
 	});
 
-	const embed = createClipSubmittedEmbed(data, queriedVideo, user.name, {
-		profile: isOverridingProfile,
-		user: isOverridingUserId
-	});
-
-	if (env.DISCORD_WEBHOOK_URL) {
-		await fetch(env.DISCORD_WEBHOOK_URL, {
-			method: "post",
-			headers: {
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({
-				embeds: [embed.toJSON()]
-			})
-		});
+	if (result.isErr()) {
+		switch (result.error.type) {
+			case "VIDEO_NOT_FOUND":
+			case "SUBMISSIONS_CLOSED":
+				invalid("sorry, but submissions are not open at the moment. check back later !");
+			case "DB_ERROR":
+			case "WEBHOOK_ERROR":
+				throw new Error("Failed to submit clip", { cause: result.error.cause });
+		}
 	}
 });
 
