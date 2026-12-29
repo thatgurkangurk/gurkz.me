@@ -1,105 +1,63 @@
 <script lang="ts">
-	import { getVideos } from "#lib/api/ttcore/videos.remote.js";
-	import { Badge } from "#lib/components/ui/badge/index.js";
-	import {
-		Breadcrumb,
-		BreadcrumbItem,
-		BreadcrumbLink,
-		BreadcrumbList,
-		BreadcrumbPage,
-		BreadcrumbSeparator
-	} from "#lib/components/ui/breadcrumb/index.js";
+	import { Card, CardFooter, CardHeader, CardTitle } from "#lib/components/ui/card/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
-
 	import { resolve } from "$app/paths";
-	import { ArrowLeft, ArrowRight, Video } from "@lucide/svelte";
+	import { goto } from "$app/navigation";
+	import { page } from "$app/state";
+	import { Plus } from "@lucide/svelte";
+	import VideoForm from "./videos/new/new-video-form.svelte";
+	import { getVideos } from "#lib/api/ttcore/videos.remote.js";
+	import { getProfiles } from "#lib/api/ttcore/profiles.remote.js";
 
-	const videos = $derived(
-		(await getVideos()).toSorted((a, b) => Number(b.submissionsOpen) - Number(a.submissionsOpen))
-	);
+	const addingVideo = $derived(Boolean(page.shallow));
 
-	const openVideos = $derived(videos.filter((v) => v.submissionsOpen));
-	const closedVideos = $derived(videos.filter((v) => !v.submissionsOpen));
+	function openAddVideo(e: MouseEvent) {
+		e.preventDefault();
+		goto(resolve("/ttcore/admin/videos/new"), { shallow: true });
+	}
+
+	function closeAddVideo() {
+		goto(resolve("/ttcore/admin"), { replace: true });
+	}
 </script>
 
-<div class="flex max-w-2xl flex-col gap-6">
-	<Breadcrumb>
-		<BreadcrumbList>
-			<BreadcrumbItem>
-				<BreadcrumbLink href="/">home</BreadcrumbLink>
-			</BreadcrumbItem>
-			<BreadcrumbSeparator />
-			<BreadcrumbItem>
-				<BreadcrumbLink href="/ttcore">traitor town core</BreadcrumbLink>
-			</BreadcrumbItem>
-			<BreadcrumbSeparator />
-			<BreadcrumbItem>
-				<BreadcrumbPage>admin</BreadcrumbPage>
-			</BreadcrumbItem>
-		</BreadcrumbList>
-	</Breadcrumb>
+<div class="flex flex-col gap-4">
+	{#if addingVideo}
+		<VideoForm cancelHref={resolve("/ttcore/admin")} onCancel={closeAddVideo} />
+	{:else}
+		<Card>
+			<CardHeader class="flex flex-row items-center justify-between space-y-0">
+				<CardTitle class="text-xl">manage videos</CardTitle>
+				<span class="text-sm text-muted-foreground tabular-nums">
+					{(await getVideos()).length} total
+				</span>
+			</CardHeader>
 
-	<div class="flex flex-col gap-2">
-		<Button variant="outline" size="sm" href={resolve("ttcore")} class="w-fit justify-start gap-2 ">
-			<ArrowLeft class="size-4" />
-			<span>go back</span>
-		</Button>
-
-		<div class="space-y-1">
-			<h1 class="text-3xl font-bold tracking-tight md:text-4xl">tt core admin</h1>
-			<p class="text-sm text-muted-foreground">all video submissions</p>
-		</div>
-	</div>
-
-	<section class="flex flex-col gap-3">
-		<p class="text-sm font-medium text-muted-foreground">open submissions</p>
-
-		<div class="align-start flex flex-col gap-2">
-			{#each openVideos as video (video.id)}
+			<CardFooter class="flex items-center justify-end gap-2 border-t pt-4">
 				<Button
 					variant="outline"
-					class="w-full max-w-md justify-between gap-3 "
-					href={resolve("/ttcore/admin/[videoId]", { videoId: video.id })}
+					href={resolve("/ttcore/admin/videos/new")}
+					onclick={openAddVideo}
+					class="gap-1.5"
 				>
-					<span class="flex min-w-0 items-center gap-2 truncate">
-						<Video class="size-4 shrink-0 text-muted-foreground" />
-						<span class="truncate">{video.title}</span>
-					</span>
-					<div class="ms-auto flex shrink-0 items-center gap-2">
-						<Badge variant="default" class="">open</Badge>
-						<ArrowRight class="size-4 text-muted-foreground" />
-					</div>
+					<Plus class="size-4" />
+					<span>add video</span>
 				</Button>
-			{:else}
-				<p class="text-sm text-muted-foreground">no clip submissions are open at the moment !</p>
-			{/each}
-		</div>
-	</section>
-
-	{#if closedVideos.length > 0}
-		<section class="flex flex-col gap-3">
-			<div>
-				<p class="text-sm font-medium text-muted-foreground">closed submissions</p>
-			</div>
-
-			<div class="align-start flex flex-col gap-2">
-				{#each closedVideos as video (video.id)}
-					<Button
-						variant="secondary"
-						class="w-full max-w-md justify-between gap-3  opacity-80"
-						href={resolve("/ttcore/admin/[videoId]", { videoId: video.id })}
-					>
-						<span class="flex min-w-0 items-center gap-2 truncate">
-							<Video class="size-4 shrink-0 text-muted-foreground" />
-							<span class="truncate">{video.title}</span>
-						</span>
-						<div class="ms-auto flex shrink-0 items-center gap-2">
-							<Badge variant="outline" class="">closed</Badge>
-							<ArrowRight class="size-4 text-muted-foreground" />
-						</div>
-					</Button>
-				{/each}
-			</div>
-		</section>
+				<Button href={resolve("/ttcore/admin/videos")}>open</Button>
+			</CardFooter>
+		</Card>
 	{/if}
+
+	<Card>
+		<CardHeader class="flex flex-row items-center justify-between space-y-0">
+			<CardTitle class="text-xl">manage profiles</CardTitle>
+			<span class="text-sm text-muted-foreground tabular-nums">
+				{(await getProfiles()).length} total
+			</span>
+		</CardHeader>
+
+		<CardFooter class="flex items-center justify-end gap-2 border-t pt-4">
+			<Button href={resolve("/ttcore/admin/profiles")}>open</Button>
+		</CardFooter>
+	</Card>
 </div>

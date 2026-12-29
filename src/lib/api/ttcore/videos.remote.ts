@@ -15,8 +15,8 @@ export const createVideo = form(CreateNewVideoSchema, async (data) => {
 
 	await db.insert(video).values({
 		title: data.title,
-		message: data.message,
-		messageUpdatedAt: new Date()
+		message: data.message || null,
+		messageUpdatedAt: data.message ? new Date() : null
 	});
 
 	await getVideos().refresh();

@@ -9,15 +9,25 @@ import { type Handle, type ServerInit, sequence } from "@sveltejs/kit/hooks";
 import { svelteKitHandler } from "better-auth/svelte-kit";
 import * as cookie from "cookie";
 
-let isShutdownRegistered = false;
+const SHUTDOWN_LISTENER_KEY = Symbol.for("app.sveltekit.shutdown.listener");
 
 export const init: ServerInit = async () => {
-	if (isShutdownRegistered) return;
-	isShutdownRegistered = true;
+	if (building) return;
 
-	process.on("sveltekit:shutdown", async (reason) => {
+	const g = globalThis as typeof globalThis & {
+		[SHUTDOWN_LISTENER_KEY]?: (reason: string) => Promise<void>;
+	};
+
+	if (g[SHUTDOWN_LISTENER_KEY]) {
+		process.off("sveltekit:shutdown", g[SHUTDOWN_LISTENER_KEY]);
+	}
+
+	const onShutdown = async (_reason: string) => {
 		await db.$client.end();
-	});
+	};
+
+	g[SHUTDOWN_LISTENER_KEY] = onShutdown;
+	process.on("sveltekit:shutdown", onShutdown);
 };
 
 const preferencesHook: Handle = async ({ event, resolve }) => {

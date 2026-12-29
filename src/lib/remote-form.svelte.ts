@@ -6,6 +6,14 @@ import type { Awaitable } from "better-auth";
 import { onMount, tick, untrack } from "svelte";
 import { ulid } from "ulid";
 
+function safeSnapshot<T>(value: T): T {
+	try {
+		return $state.snapshot(value) as T;
+	} catch {
+		return value;
+	}
+}
+
 export function use<T>(
 	args:
 		| (() => T)
@@ -22,7 +30,7 @@ export function use<T>(
 				effect?: (current: T, previous: T) => void | (() => void);
 		  }
 ) {
-	if (typeof args === "function") return $state.snapshot(args());
+	if (typeof args === "function") return args();
 
 	const initial = args.track();
 	let mounted = false;
@@ -34,7 +42,6 @@ export function use<T>(
 	if (args.pre) {
 		$effect.pre(() => {
 			const current = args.track();
-			$state.snapshot(current);
 			return untrack(() => {
 				if (!mounted) return;
 				const cleanup = args.pre?.(current, pre_v);
@@ -46,7 +53,6 @@ export function use<T>(
 
 	$effect(() => {
 		const current = args.effect ? args.track() : untrack(() => args.track());
-		if (args.effect) $state.snapshot(current);
 		return untrack(() => {
 			if (!mounted) {
 				if (args.mount) args.mount(current);
@@ -58,7 +64,7 @@ export function use<T>(
 		});
 	});
 
-	return $state.snapshot(initial);
+	return initial;
 }
 
 export type GenericFormConfig<T extends RemoteFormInput = RemoteFormInput> = ReturnType<
@@ -119,17 +125,19 @@ export function configureForm<Input extends RemoteFormInput = RemoteFormInput>(
 	const form = $derived(schema ? remoteForm.for(key).preflight(schema) : remoteForm.for(key));
 
 	let initial = $state.raw(
-		use({
-			track: () => data,
-			ssr: () => form.fields.set,
-			pre: (input) => form.fields.set(input)
-		})
+		safeSnapshot(
+			use({
+				track: () => data,
+				ssr: () => form.fields.set,
+				pre: (input) => form.fields.set(input)
+			})
+		)
 	);
 
 	let touched = $state.raw(false);
 	let submitting = $state.raw(false);
 	let submitted = $state.raw(false);
-	let dirty = $derived(!deepEqual(initial, $state.snapshot(form.fields.value())));
+	let dirty = $derived(!deepEqual(initial, safeSnapshot(form.fields.value())));
 
 	const attributes = $derived(
 		Object.assign(
@@ -183,7 +191,7 @@ export function configureForm<Input extends RemoteFormInput = RemoteFormInput>(
 		},
 		effect: () => {
 			form.fields.set(data);
-			initial = $state.snapshot(data);
+			initial = safeSnapshot(data);
 			touched = false;
 			if (initialErrors) validate(true).then(focusInvalid);
 		}
