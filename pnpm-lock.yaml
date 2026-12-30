@@ -108,6 +108,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      node:
+        specifier: runtime:^26.15.1
+        version: runtime:26.15.1
     devDependencies:
       '@better-auth/api-key':
         specifier: ^1.7.32
@@ -229,9 +233,6 @@ importers:
       neverthrow:
         specifier: ^8.2.0
         version: 8.2.0
-      node:
-        specifier: runtime:^26.15.1
-        version: runtime:26.15.1
       onedollarstats:
         specifier: ^0.0.27
         version: 0.0.27
