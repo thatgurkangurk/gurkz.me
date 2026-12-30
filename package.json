@@ -12,6 +12,7 @@
 		"@eslint/js": "^10.0.1",
 		"@fontsource-variable/dm-sans": "^6.0.1",
 		"@formkit/auto-animate": "^0.11.0",
+		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.96.0",
 		"@sillvva/utils": "^0.10.0",
 		"@standard-schema/spec": "^1.1.0",
