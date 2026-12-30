@@ -1,18 +1,19 @@
 <script lang="ts">
+	import { moveClipVideo } from "#lib/api/ttcore/clips.remote.js";
 	import { getVideos } from "#lib/api/ttcore/videos.remote.js";
+	import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 	import { buttonVariants } from "#lib/components/ui/button/index.js";
 	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
-	import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 	import type { Clip } from "#lib/types/clip.js";
-	import { Move, Loader } from "@lucide/svelte";
-	import { createMutation } from "@tanstack/svelte-query";
-	import { moveClipMutation } from "./query.js";
+
+	import { Loader, Move } from "@lucide/svelte";
 
 	type Props = {
 		clip: Clip;
+		onMutated?: () => void | Promise<void>;
 	};
 
-	let { clip }: Props = $props();
+	let { clip, onMutated }: Props = $props();
 
 	const videos = $derived(await getVideos());
 	const availableVideos = $derived(
@@ -23,38 +24,46 @@
 
 	let alertOpen = $state(false);
 	let selectedVideo = $state<Video | null>(null);
-
-	const mutation = createMutation(() => moveClipMutation());
+	let isMoving = $state(false);
+	let errorMessage = $state<string | null>(null);
 
 	function handleSelect(video: Video) {
+		errorMessage = null;
 		selectedVideo = video;
 		alertOpen = true;
 	}
 
 	async function handleConfirm() {
-		if (!selectedVideo) return;
+		if (!selectedVideo || isMoving) return;
 
-		await mutation.mutateAsync({
-			clip: clip,
-			newVideoId: selectedVideo.id
-		});
+		isMoving = true;
+		errorMessage = null;
 
-		alertOpen = false;
-		selectedVideo = null;
+		try {
+			await moveClipVideo({ clipId: clip.id, newVideoId: selectedVideo.id });
+			alertOpen = false;
+			selectedVideo = null;
+			await onMutated?.();
+		} catch (err) {
+			errorMessage = err instanceof Error ? err.message : "failed to move clip";
+		} finally {
+			isMoving = false;
+		}
 	}
 </script>
 
 <DropdownMenu.Root>
-	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline", size: "icon" })}>
+	<DropdownMenu.Trigger
+		disabled={isMoving || availableVideos.length === 0}
+		class={buttonVariants({ variant: "outline", size: "icon" })}
+	>
 		<Move />
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content align="end" class="w-56">
 		<DropdownMenu.Group>
 			<DropdownMenu.Label>moving {clip.title}</DropdownMenu.Label>
 			{#each availableVideos as video (video.id)}
-				{#if video.submissionsOpen}
-					<DropdownMenu.Item onclick={() => handleSelect(video)}>{video.title}</DropdownMenu.Item>
-				{/if}
+				<DropdownMenu.Item onclick={() => handleSelect(video)}>{video.title}</DropdownMenu.Item>
 			{/each}
 		</DropdownMenu.Group>
 	</DropdownMenu.Content>
@@ -75,17 +84,26 @@
 			</div>
 			<AlertDialog.Title class="text-left">confirm move</AlertDialog.Title>
 			<AlertDialog.Description class="text-left">
-				are you sure you want to move this clip to <strong class="font-semibold text-foreground"
-					>{selectedVideo?.title}</strong
-				>?
+				are you sure you want to move this clip to <strong class="font-semibold text-foreground">
+					{selectedVideo?.title}
+				</strong>?
 			</AlertDialog.Description>
 		</AlertDialog.Header>
+		{#if errorMessage}
+			<p class="text-sm text-destructive">{errorMessage}</p>
+		{/if}
 		<AlertDialog.Footer>
-			<AlertDialog.Cancel disabled={mutation.isPending} onclick={() => (selectedVideo = null)}>
+			<AlertDialog.Cancel
+				disabled={isMoving}
+				onclick={() => {
+					errorMessage = null;
+					selectedVideo = null;
+				}}
+			>
 				cancel
 			</AlertDialog.Cancel>
-			<AlertDialog.Action disabled={mutation.isPending} onclick={handleConfirm}>
-				{#if mutation.isPending}
+			<AlertDialog.Action disabled={isMoving} onclick={handleConfirm}>
+				{#if isMoving}
 					<Loader class="mr-2 h-4 w-4 animate-spin" />
 				{/if}
 				move it

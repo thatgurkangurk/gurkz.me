@@ -158,11 +158,20 @@ export const getClipsForVideo = query(
 				creator: true
 			},
 			orderBy: ({ createdAt }, { asc }) => asc(createdAt),
-			limit,
+			limit: limit + 1,
 			offset
 		});
 
-		return res;
+		const hasNextPage = res.length > limit;
+		const data = hasNextPage ? res.slice(0, limit) : res;
+
+		return {
+			data,
+			pagination: {
+				hasPrevPage: page > 1,
+				hasNextPage
+			}
+		};
 	}
 );
 

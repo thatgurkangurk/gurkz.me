@@ -93,7 +93,7 @@
 		{@render children()}
 	</div>
 {:else if isVideoDetailRoute}
-	<div class="max-w-2xl">
+	<div class="w-full">
 		{@render children()}
 	</div>
 {:else}
