@@ -108,10 +108,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      node:
-        specifier: runtime:^26.15.1
-        version: runtime:26.15.1
     devDependencies:
       '@better-auth/api-key':
         specifier: ^1.7.32
@@ -149,12 +145,6 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6)
-      '@tanstack/svelte-query':
-        specifier: ^6.4.15
-        version: 6.4.15(svelte@5.63.0)
-      '@tanstack/svelte-query-devtools':
-        specifier: ^6.4.15
-        version: 6.4.15(@tanstack/svelte-query@6.4.15(svelte@5.63.0))(svelte@5.63.0)
       '@thatgurkangurk/awty':
         specifier: ^0.7.1
         version: 0.7.1
@@ -167,9 +157,6 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
-      '@typescript/native':
-        specifier: npm:typescript@^7.1.2
-        version: typescript@7.1.2
       '@vitejs/devtools':
         specifier: ^0.9.2
         version: 0.9.2(@vitejs/devtools-rolldown@0.9.2)(@vitejs/devtools-vite@0.9.2)(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.6)
@@ -230,6 +217,9 @@ importers:
       neverthrow:
         specifier: ^8.2.0
         version: 8.2.0
+      node:
+        specifier: runtime:^26.15.1
+        version: runtime:26.15.1
       onedollarstats:
         specifier: ^0.0.27
         version: 0.0.27
@@ -583,11 +573,6 @@ packages:
     resolution: {integrity: sha512-5eV7ldegYWfCsRp0N0Bb0UnK2N8hTZsxb9KfidjIGPHb1Q6boPAV2IIHtytHPltB3DFlmCJ/LtYT6iesjSiaGg==}
     engines: {node: '>= 20.12.0'}
 
-  '@corvu/utils@0.4.2':
-    resolution: {integrity: sha512-Ox2kYyxy7NoXdKWdHeDEjZxClwzO4SKM8plAaVwmAJPxHMqA0rLOoAsa+hBDwRLpctf+ZRnAd/ykguuJidnaTA==}
-    peerDependencies:
-      solid-js: ^1.8
-
   '@devframes/agentic@1.6.0':
     resolution: {integrity: sha512-p9MPr2sAlxw0JKrLi8CMKBIL2wYxj1KT0ACvHkWvRk13n/BBQoq561rzzwSFMpYartgp/j6Ntbvj5Qi1GTlsWg==}
     peerDependencies:
@@ -931,9 +916,6 @@ packages:
   '@internationalized/date@3.12.4':
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
-  '@internationalized/number@3.6.10':
-    resolution: {integrity: sha512-3O/Lxb+GVotSWoHnDdAAMk1EZGvONa7hAKr+YCCMsSjpfbCg0Z7Yx1QrQueTCfJR+unaIBQ+yJqrN53WNPwyfA==}
-
   '@isaacs/nonrecursive-glob-match@1.1.13':
     resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
 
@@ -970,16 +952,6 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
-
-  '@kobalte/core@0.13.15':
-    resolution: {integrity: sha512-pkTr1/2vEQQ39KHF+ukpcAwH4zaYEgfBrMftZ4rJ2o1u+b/WSrDlW7gtzM33lOR84jE9VOoh+qHrykqfgQ+HuA==}
-    peerDependencies:
-      solid-js: ^1.9.8
-
-  '@kobalte/utils@0.9.3':
-    resolution: {integrity: sha512-1YVpNSmfdlnMXEumsiKmkdsWDounMQLaY+L7pfMZ+bOGNLV1hSRNQsMJyl6ygARwt/eRgb2OdwtxzkNBHbeMBQ==}
-    peerDependencies:
-      solid-js: ^1.9.8
 
   '@lucide/svelte@1.96.0':
     resolution: {integrity: sha512-09vECdzXYnTJjpWJ4UXd0o8ASHncTxHi8nF9RyIx/E0s8JK51PQIbr2+Unbu8PpnDDR7PJmDEb9CktdepF/ulA==}
@@ -1268,71 +1240,6 @@ packages:
   '@sillvva/utils@0.10.0':
     resolution: {integrity: sha512-/rinLNtTnLRM7EAN18QEjjvSjdxBIK5hmvcIaDB88qiC4ZNIId+zu977S4ySLlEU2ohJjTZ0R5bFLmNwGZ1OhA==}
 
-  '@solid-primitives/event-listener@2.4.8':
-    resolution: {integrity: sha512-t+OuPMGShvq8t7awSbDZ4IpwT/R/i/yQqGsM7ONaPb1H0D86c+MxZyP1vZyc/A3lJK+PE+ZndG8D5vSjnT7/vw==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/keyed@1.5.3':
-    resolution: {integrity: sha512-zNadtyYBhJSOjXtogkGHmRxjGdz9KHc8sGGVAGlUABkE8BED2tbIZoxkwSqzOwde8OcUEH0bb5DLZUWIMvyBSA==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/map@0.4.13':
-    resolution: {integrity: sha512-B1zyFbsiTQvqPr+cuPCXO72sRuczG9Swncqk5P74NCGw1VE8qa/Ry9GlfI1e/VdeQYHjan+XkbE3rO2GW/qKew==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/media@2.3.8':
-    resolution: {integrity: sha512-WrpblgvRIV94IQSuyiEd1SLePEvDVdV57pcyExPwbgJ19uK8woVA9jvdkn7fa9PUekZzk9unnGDJy8uaxle5Jg==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/props@3.2.6':
-    resolution: {integrity: sha512-IvtsQLuWw+1oHq6F1sHLHoMUmoWDft1K0oHLv/VWUVQvyK7SnhegtOtN4UsR8b5CBDQ2KwdTX9exGl6VKWVeWg==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/refs@1.1.6':
-    resolution: {integrity: sha512-8US/H10CtVmMZwna4bzl1U5DnaytaaCKm0oLVmrL9LDhgR7N08xXTkhSO8jdR6T+b8mIV11kJAGlEr4NQx+chg==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/resize-observer@2.2.2':
-    resolution: {integrity: sha512-4M+9NBMT5pfupg7Rr9rlAGW1fXxfHzuD3BuaaCX2wYl+/W0dNvCg7+taB9CZeQMUiYQKZWt4u1+xo/Y7S5fc5w==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/rootless@1.5.6':
-    resolution: {integrity: sha512-jOCT199AkV582IPW1HVAcwGEN4S1KdOWzC+//7UM/5hXEOUJYl/18S1ZCsR05VlcpzTZQDdqce4V20rZObvrDg==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/static-store@0.1.6':
-    resolution: {integrity: sha512-Tn5eeY/zY1DOZ7TumOKOVfysyP82ORfjekPRhpUl9969A4qL1x0EwttwMZCfe6VH62R2kYdJKlCFQuVI60Cn7g==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/storage@1.3.11':
-    resolution: {integrity: sha512-PpQWR3TaTxHIJFbI9ZssYTM4Aa67g1vJIgps4TPhcXzHqqomrPAIveFC2FG7SDQoi9YQia8FVBjigELziJpfIg==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/transition-group@1.1.2':
-    resolution: {integrity: sha512-gnHS0OmcdjeoHN9n7Khu8KNrOlRc8a2weETDt2YT6o1zeW/XtUC6Db3Q9pkMU/9cCKdEmN4b0a/41MKAHRhzWA==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/trigger@1.2.6':
-    resolution: {integrity: sha512-wxhhpVqNHYPzsocBmqXL/ihDJbd7HJdHlbFprwspTk+CdP9CBnbC4Zps7rv625zsYjEKeuzijCwtBSOc+XbSaQ==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
-  '@solid-primitives/utils@6.4.3':
-    resolution: {integrity: sha512-pA2KlF4s+tQEFWB403KY7+iRxykvd6GFjzTazgGSV54hi+p+Q52cChe4kU2+z0ietQu67VmHh7xxNmU1NEqUnw==}
-    peerDependencies:
-      solid-js: ^1.6.12
-
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
@@ -1485,35 +1392,6 @@ packages:
     resolution: {integrity: sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
-
-  '@tanstack/match-sorter-utils@9.2.6':
-    resolution: {integrity: sha512-DIpUSOhPfQ7u/qfUi/Wgm0wBO56MyBYXGvnlI0NcauDRPqdBUlAZZjW2Dxm92m+k1UWVhKw8YJ4f47+75Aujyw==}
-    engines: {node: '>=20'}
-
-  '@tanstack/query-core@5.109.0':
-    resolution: {integrity: sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==}
-
-  '@tanstack/query-devtools@5.109.0':
-    resolution: {integrity: sha512-AUbTv4lO05pMOM1To6JqVxwx5Zp0BbWnFwvTSk+dlRjMASrdok8ZQJAFlfBqmcRZDuxWjih9mE9835IeOjiOCw==}
-
-  '@tanstack/solid-virtual@3.14.5':
-    resolution: {integrity: sha512-jPKstvNKb0Q5yTFsYjaxFfELrl/Vjo+m2JMZoiwS2t9vmMtCRdLNEThgn4tKOST9M+bktAoWOufzHz4i8bwFTw==}
-    peerDependencies:
-      solid-js: ^1.3.0
-
-  '@tanstack/svelte-query-devtools@6.4.15':
-    resolution: {integrity: sha512-s6HJKaEDsgQe+7bQDcBqsKOySA1zjWPNFtXy9u8fkU5qFU8NSw2GyUPFxxHUq2qHhc0eWJ//4/IPnt5/cVzpig==}
-    peerDependencies:
-      '@tanstack/svelte-query': ^6.4.15
-      svelte: ^5.25.0
-
-  '@tanstack/svelte-query@6.4.15':
-    resolution: {integrity: sha512-e6Pn9/cH9IgBd7pTTwchcn7GmyQY6ItpldNsiOsgbk6UufL3oH0t+Hqb/HjIg9L2ZROhGfaHDRuF33Xb1rNvIQ==}
-    peerDependencies:
-      svelte: ^5.25.0
-
-  '@tanstack/virtual-core@3.22.3':
-    resolution: {integrity: sha512-Xi9ArHnCkaOvHJPKZ88Lh+l2qxRVx9ehFQzIR81qx9+apyUDT/4HnxMqf1Q0w5bgSzvqpTVppJ6A6ey2+sODgQ==}
 
   '@thatgurkangurk/awty@0.7.1':
     resolution: {integrity: sha512-7Zb6ddZ9hB6TtqRkmdrzF80SdTYdshhgBc5wfMBCbAZ0LxkXa8uxthU1Qc+0D3ytVoUYcZHo/xQ+vfYY7CGV3g==}
@@ -1909,10 +1787,6 @@ packages:
   cookie@2.0.2:
     resolution: {integrity: sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==}
     engines: {node: '>=22'}
-
-  copy-anything@4.1.5:
-    resolution: {integrity: sha512-vePst2VLTSqPglW7Q98VwFpGiGpOHTyXIo81MO5VyLecA5zMbZw/P/V1vmwD1jksa2iJpn/YkDrJ3XhTfzUyhQ==}
-    engines: {node: '>=18'}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -3037,9 +2911,6 @@ packages:
     resolution: {integrity: sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg==}
     engines: {node: '>= 14.18.0'}
 
-  remove-accents@0.5.0:
-    resolution: {integrity: sha512-8g3/Otx1eJaVD12e31UbJj1YzdtVvzH85HV7t+9MJYk/u3XmkOUJ5Ys9wQrf9PCPK8+xn4ymzqYCiZl6QWKn+A==}
-
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
 
@@ -3151,22 +3022,6 @@ packages:
   solid-js@1.9.21:
     resolution: {integrity: sha512-KN9H1aPHJHJG3si1y1PUJVohSellzJ2U2ls7HyfaRgYhBuVcXt7djyrLrEShDERfF1V0KfRvNa/QoMowawQbVQ==}
 
-  solid-presence@0.2.0:
-    resolution: {integrity: sha512-YM92o+jvpzX3XGaD4rLYmq/Kc2ZVh47GSCLEufHBFQQIurvZTs8SoGJxO8BJGNDxBKdcS8F3dYhW1SDXp4BNjA==}
-    peerDependencies:
-      solid-js: ^1.8
-
-  solid-prevent-scroll@0.1.11:
-    resolution: {integrity: sha512-2PComVCDHaQN/5t7ogEqUYeHasritZKXZ8Sb/VLkl0Web8o9YhEwOo8LSujJEahvMlYCNyKt0zRJeHldOAeWZg==}
-    peerDependencies:
-      solid-js: ^1.8
-
-  solid-transition-group@0.2.3:
-    resolution: {integrity: sha512-iB72c9N5Kz9ykRqIXl0lQohOau4t0dhel9kjwFvx81UZJbVwaChMuBuyhiZmK24b8aKEK0w3uFM96ZxzcyZGdg==}
-    engines: {node: '>=18.0.0', pnpm: '>=8.6.0'}
-    peerDependencies:
-      solid-js: ^1.6.12
-
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
@@ -3178,10 +3033,6 @@ packages:
 
   style-to-object@1.0.14:
     resolution: {integrity: sha512-LIN7rULI0jBscWQYaSswptyderlarFkjQ+t79nzty8tcIAceVomEVlLzH5VP4Cmsv6MtKhs7qaAiwlcp+Mgaxw==}
-
-  superjson@2.2.7:
-    resolution: {integrity: sha512-QK/H+tosbovdRvIuGqcWn8g3IxPZY7B8ZPowCAmWsV8bPvCk+bGMlZt90C4AxZjnzMO2WBRDacr1+0i1AOy/5g==}
-    engines: {node: '>=16'}
 
   svelte-check@4.8.2:
     resolution: {integrity: sha512-4r+Oc1KGMGNdlZxOADANFc53Mlqp0mMqo4JCpgAN512EQQ/5HeCZYJLKpFFOc+lBTkBWSJ/zTJ/PhdciMXM2ZQ==}
@@ -3759,11 +3610,6 @@ snapshots:
       fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
-  '@corvu/utils@0.4.2(solid-js@1.9.21)':
-    dependencies:
-      '@floating-ui/dom': 1.8.1
-      solid-js: 1.9.21
-
   '@devframes/agentic@1.6.0(crossws@0.4.17(srvx@1.0.11))(devframe@1.6.0)':
     dependencies:
       '@modelcontextprotocol/client': 2.6.0
@@ -4014,10 +3860,6 @@ snapshots:
     dependencies:
       '@swc/helpers': 0.5.24
 
-  '@internationalized/number@3.6.10':
-    dependencies:
-      '@swc/helpers': 0.5.24
-
   '@isaacs/nonrecursive-glob-match@1.1.13': {}
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -4054,28 +3896,6 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
-
-  '@kobalte/core@0.13.15(solid-js@1.9.21)':
-    dependencies:
-      '@floating-ui/dom': 1.8.1
-      '@internationalized/number': 3.6.10
-      '@kobalte/utils': 0.9.3(solid-js@1.9.21)
-      '@solid-primitives/props': 3.2.6(solid-js@1.9.21)
-      '@solid-primitives/resize-observer': 2.2.2(solid-js@1.9.21)
-      solid-js: 1.9.21
-      solid-presence: 0.2.0(solid-js@1.9.21)
-      solid-prevent-scroll: 0.1.11(solid-js@1.9.21)
-
-  '@kobalte/utils@0.9.3(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/event-listener': 2.4.8(solid-js@1.9.21)
-      '@solid-primitives/keyed': 1.5.3(solid-js@1.9.21)
-      '@solid-primitives/map': 0.4.13(solid-js@1.9.21)
-      '@solid-primitives/media': 2.3.8(solid-js@1.9.21)
-      '@solid-primitives/props': 3.2.6(solid-js@1.9.21)
-      '@solid-primitives/refs': 1.1.6(solid-js@1.9.21)
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
 
   '@lucide/svelte@1.96.0(svelte@5.63.0)':
     dependencies:
@@ -4244,74 +4064,6 @@ snapshots:
 
   '@sillvva/utils@0.10.0': {}
 
-  '@solid-primitives/event-listener@2.4.8(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/keyed@1.5.3(solid-js@1.9.21)':
-    dependencies:
-      solid-js: 1.9.21
-
-  '@solid-primitives/map@0.4.13(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/trigger': 1.2.6(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/media@2.3.8(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/event-listener': 2.4.8(solid-js@1.9.21)
-      '@solid-primitives/rootless': 1.5.6(solid-js@1.9.21)
-      '@solid-primitives/static-store': 0.1.6(solid-js@1.9.21)
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/props@3.2.6(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/refs@1.1.6(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/resize-observer@2.2.2(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/event-listener': 2.4.8(solid-js@1.9.21)
-      '@solid-primitives/rootless': 1.5.6(solid-js@1.9.21)
-      '@solid-primitives/static-store': 0.1.6(solid-js@1.9.21)
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/rootless@1.5.6(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/static-store@0.1.6(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/storage@1.3.11(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/transition-group@1.1.2(solid-js@1.9.21)':
-    dependencies:
-      solid-js: 1.9.21
-
-  '@solid-primitives/trigger@1.2.6(solid-js@1.9.21)':
-    dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  '@solid-primitives/utils@6.4.3(solid-js@1.9.21)':
-    dependencies:
-      solid-js: 1.9.21
-
   '@standard-schema/spec@1.1.0': {}
 
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.2)':
@@ -4438,44 +4190,6 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
       vite: 8.4.6(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(jiti@2.7.0)
-
-  '@tanstack/match-sorter-utils@9.2.6':
-    dependencies:
-      remove-accents: 0.5.0
-
-  '@tanstack/query-core@5.109.0': {}
-
-  '@tanstack/query-devtools@5.109.0':
-    dependencies:
-      '@kobalte/core': 0.13.15(solid-js@1.9.21)
-      '@solid-primitives/keyed': 1.5.3(solid-js@1.9.21)
-      '@solid-primitives/resize-observer': 2.2.2(solid-js@1.9.21)
-      '@solid-primitives/storage': 1.3.11(solid-js@1.9.21)
-      '@tanstack/match-sorter-utils': 9.2.6
-      '@tanstack/query-core': 5.109.0
-      '@tanstack/solid-virtual': 3.14.5(solid-js@1.9.21)
-      solid-js: 1.9.21
-      solid-transition-group: 0.2.3(solid-js@1.9.21)
-      superjson: 2.2.7
-
-  '@tanstack/solid-virtual@3.14.5(solid-js@1.9.21)':
-    dependencies:
-      '@tanstack/virtual-core': 3.22.3
-      solid-js: 1.9.21
-
-  '@tanstack/svelte-query-devtools@6.4.15(@tanstack/svelte-query@6.4.15(svelte@5.63.0))(svelte@5.63.0)':
-    dependencies:
-      '@tanstack/query-devtools': 5.109.0
-      '@tanstack/svelte-query': 6.4.15(svelte@5.63.0)
-      esm-env: 1.2.2
-      svelte: 5.63.0
-
-  '@tanstack/svelte-query@6.4.15(svelte@5.63.0)':
-    dependencies:
-      '@tanstack/query-core': 5.109.0
-      svelte: 5.63.0
-
-  '@tanstack/virtual-core@3.22.3': {}
 
   '@thatgurkangurk/awty@0.7.1': {}
 
@@ -4840,8 +4554,6 @@ snapshots:
 
   cookie@2.0.2: {}
 
-  copy-anything@4.1.5: {}
-
   cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
@@ -4852,7 +4564,8 @@ snapshots:
     optionalDependencies:
       srvx: 1.0.11
 
-  csstype@3.2.4: {}
+  csstype@3.2.4:
+    optional: true
 
   debug@4.4.3:
     dependencies:
@@ -5499,8 +5212,6 @@ snapshots:
 
   readdirp@4.1.2: {}
 
-  remove-accents@0.5.0: {}
-
   resolve-pkg-maps@1.0.0: {}
 
   rolldown@1.6.0:
@@ -5577,8 +5288,10 @@ snapshots:
   seroval-plugins@1.6.12(seroval@1.6.12):
     dependencies:
       seroval: 1.6.12
+    optional: true
 
-  seroval@1.6.12: {}
+  seroval@1.6.12:
+    optional: true
 
   set-cookie-parser@3.2.3: {}
 
@@ -5611,22 +5324,7 @@ snapshots:
       csstype: 3.2.4
       seroval: 1.6.12
       seroval-plugins: 1.6.12(seroval@1.6.12)
-
-  solid-presence@0.2.0(solid-js@1.9.21):
-    dependencies:
-      '@corvu/utils': 0.4.2(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  solid-prevent-scroll@0.1.11(solid-js@1.9.21):
-    dependencies:
-      '@corvu/utils': 0.4.2(solid-js@1.9.21)
-      solid-js: 1.9.21
-
-  solid-transition-group@0.2.3(solid-js@1.9.21):
-    dependencies:
-      '@solid-primitives/refs': 1.1.6(solid-js@1.9.21)
-      '@solid-primitives/transition-group': 1.1.2(solid-js@1.9.21)
-      solid-js: 1.9.21
+    optional: true
 
   source-map-js@1.3.0: {}
 
@@ -5635,10 +5333,6 @@ snapshots:
   style-to-object@1.0.14:
     dependencies:
       inline-style-parser: 0.2.7
-
-  superjson@2.2.7:
-    dependencies:
-      copy-anything: 4.1.5
 
   svelte-check@4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@7.1.2):
     dependencies:

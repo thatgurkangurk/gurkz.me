@@ -1,5 +1,4 @@
 <script lang="ts">
-	import favicon from "#lib/assets/favicon.svg";
 	import Navbar from "#lib/components/navbar.svelte";
 	import { run } from "#lib/cookie-consent.js";
 	import { createPermix, getRules } from "#lib/permix.js";
@@ -7,8 +6,6 @@
 	import { SessionState, setSession } from "#lib/session.svelte.js";
 
 	import { page } from "$app/state";
-	import { QueryClientProvider } from "@tanstack/svelte-query";
-	import { SvelteQueryDevtools } from "@tanstack/svelte-query-devtools";
 	import { ModeWatcher } from "mode-watcher";
 	import { configure } from "onedollarstats";
 	import { PermixProvider } from "permix/svelte";
@@ -66,17 +63,13 @@
 
 <MetaTags {...metaTags} />
 
-<QueryClientProvider client={data.queryClient}>
-	<PermixProvider permix={permixInstance}>
-		<ModeWatcher defaultMode="dark" />
-		<Toaster />
+<PermixProvider permix={permixInstance}>
+	<ModeWatcher defaultMode="dark" />
+	<Toaster />
 
-		<div class="min-h-screen bg-gray-950">
-			<Navbar />
+	<div class="min-h-screen bg-gray-950">
+		<Navbar />
 
-			<main class="mt-20 grow px-4 pt-2" data-vaul-drawer-wrapper>{@render children()}</main>
-		</div>
-
-		<SvelteQueryDevtools />
-	</PermixProvider>
-</QueryClientProvider>
+		<main class="mt-20 grow px-4 pt-2" data-vaul-drawer-wrapper>{@render children()}</main>
+	</div>
+</PermixProvider>
