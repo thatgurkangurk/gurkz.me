@@ -50,9 +50,9 @@
 			enctype="multipart/form-data"
 		>
 			<div>
-				<Label class={[!!setDisplayName.fields.displayName.issues() && "text-destructive", "pb-2"]}
-					>display name</Label
-				>
+				<Label class={[!!setDisplayName.fields.displayName.issues() && "text-destructive", "pb-2"]}>
+					display name
+				</Label>
 				<ButtonGroup>
 					<Input
 						{...setDisplayName.fields.displayName.as("text", session.current?.user.name || "")}

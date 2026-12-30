@@ -78,9 +78,9 @@
 						</AlertDialog.Trigger>
 						<AlertDialog.Content>
 							<AlertDialog.Header>
-								<AlertDialog.Title
-									>are you sure you want to delete this api key ({apiKey.name})?</AlertDialog.Title
-								>
+								<AlertDialog.Title>
+									are you sure you want to delete this api key ({apiKey.name})?
+								</AlertDialog.Title>
 								<AlertDialog.Description>this api key will become unusable</AlertDialog.Description>
 							</AlertDialog.Header>
 							<AlertDialog.Footer>
@@ -112,9 +112,9 @@
 				enctype="multipart/form-data"
 			>
 				<div>
-					<Label class={[!!createApiKey.fields.name.issues() && "text-destructive", "pb-2"]}
-						>name</Label
-					>
+					<Label class={[!!createApiKey.fields.name.issues() && "text-destructive", "pb-2"]}>
+						name
+					</Label>
 					<Input
 						{...createApiKey.fields.name.as("text")}
 						aria-errormessage="{createApiKey.fields.name.as('text').name}-error"

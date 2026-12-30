@@ -65,7 +65,7 @@
 {/snippet}
 
 {#snippet navLink(props: NavLinkProps)}
-	{@const active = page.url.pathname === props.to}
+	{const active = $derived(page.url.pathname === props.to)}
 	<a
 		href={props.to}
 		class={[
@@ -80,7 +80,7 @@
 {/snippet}
 
 {#snippet mobileNavLink(props: NavLinkProps)}
-	{@const active = page.url.pathname === props.to}
+	{const active = $derived(page.url.pathname === props.to)}
 	<a
 		href={props.to}
 		onclick={closeMenu}

@@ -59,9 +59,9 @@
 			</div>
 			<br />
 			<div>
-				<Label class={[!!form.fields.location.issues() && "text-destructive", "pb-2"]}
-					>location</Label
-				>
+				<Label class={[!!form.fields.location.issues() && "text-destructive", "pb-2"]}>
+					location
+				</Label>
 				<Input
 					{...form.fields.location.as("url")}
 					aria-errormessage="{form.fields.location.as('url').name}-error"

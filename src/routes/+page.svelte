@@ -71,9 +71,9 @@
 	<Card class="flex h-full flex-col">
 		<CardHeader>
 			<CardTitle>are-we-there-yet</CardTitle>
-			<CardDescription
-				>tool to check if your Modrinth mods are on a specified Minecraft version</CardDescription
-			>
+			<CardDescription>
+				tool to check if your Modrinth mods are on a specified Minecraft version
+			</CardDescription>
 		</CardHeader>
 
 		<CardContent class="flex-1">
