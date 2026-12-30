@@ -7,13 +7,15 @@ import { error } from "@sveltejs/kit";
 import { count, ilike } from "drizzle-orm";
 import { z } from "zod";
 
+import type { RequestEvent } from "./$types";
+
 const querySchema = z.object({
 	page: z.coerce.number().int().positive().default(1),
 	limit: z.coerce.number().int().min(1).max(100).default(20),
 	search: z.string().default("")
 });
 
-export async function GET({ request, url }) {
+export async function GET({ request, url }: RequestEvent): Promise<Response> {
 	const authResult = await getSessionFromApiKey(request);
 
 	if (authResult.isErr()) {
@@ -53,9 +55,7 @@ export async function GET({ request, url }) {
 	const [totalResult, musicIds] = await Promise.all([
 		db.select({ count: count() }).from(musicIdsTable).where(whereClause),
 		db.query.musicIds.findMany({
-			...(search && {
-				where: { name: { ilike: `%${search}%` } }
-			}),
+			...(search && { where: { name: { ilike: `%${search}%` } } }),
 			columns: {
 				id: true,
 				name: true,

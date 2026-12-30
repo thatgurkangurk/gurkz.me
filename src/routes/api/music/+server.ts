@@ -4,7 +4,9 @@ import { db } from "#lib/server/db/index.js";
 
 import { error } from "@sveltejs/kit";
 
-export async function GET({ request }) {
+import type { RequestEvent } from "./$types";
+
+export async function GET({ request }: RequestEvent): Promise<Response> {
 	const authResult = await getSessionFromApiKey(request);
 
 	if (authResult.isErr()) {

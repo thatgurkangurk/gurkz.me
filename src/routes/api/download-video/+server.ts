@@ -1,9 +1,11 @@
 import { error } from "@sveltejs/kit";
 import * as z from "zod/v4";
 
+import type { RequestEvent } from "./$types";
+
 const urlSchema = z.pipe(z.string("please provide a url"), z.url("please provide a valid url"));
 
-export async function GET({ url, locals }) {
+export async function GET({ url, locals }: RequestEvent): Promise<Response> {
 	if (!locals.user) error(401, "please sign in to continue");
 
 	const ALLOWED_HOSTS = new Set(["cdn.medal.tv", "medal.tv"]);
@@ -35,10 +37,7 @@ export async function GET({ url, locals }) {
 		const headers = new Headers(videoRes.headers);
 		headers.set("Content-Disposition", 'attachment; filename="medal-clip.mp4"');
 
-		return new Response(videoRes.body, {
-			status: 200,
-			headers: headers
-		});
+		return new Response(videoRes.body, { status: 200, headers });
 	} catch (err) {
 		console.error("clip proxy error:", err);
 		error(500, "failed to download the clip");

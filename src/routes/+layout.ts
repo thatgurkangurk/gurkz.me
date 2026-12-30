@@ -1,6 +1,8 @@
 import { defineBaseMetaTags } from "svelte-meta-tags";
 
-export async function load({ data, parent, url }) {
+import type { LayoutLoadEvent } from "./$types";
+
+export async function load({ data, parent, url }: LayoutLoadEvent) {
 	return {
 		...defineBaseMetaTags({
 			description: "i make random stuff",
