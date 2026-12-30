@@ -104,7 +104,13 @@
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	},
-	"engines": {},
+	"engines": {
+		"runtime": {
+			"name": "node",
+			"version": "^26.15.1",
+			"onFail": "download"
+		}
+	},
 	"devEngines": {
 		"runtime": {
 			"name": "node",
