@@ -94,7 +94,7 @@ export const auth = betterAuth({
 			prompt: "consent",
 			overrideUserInfoOnSignIn: true,
 			disableDefaultScope: true,
-			scope: ["identify", "email"],
+			scope: ["identify"],
 			mapProfileToUser: async (profile) => {
 				const existingEmail = (profile as { user?: { email?: string } }).user?.email;
 				const { email, emailVerified } = resolveOAuthEmail(
@@ -117,7 +117,7 @@ export const auth = betterAuth({
 			clientSecret: env.GITHUB_CLIENT_SECRET,
 			prompt: "consent",
 			disableDefaultScope: true,
-			scope: ["read:user", "user:email"],
+			scope: ["read:user"],
 			mapProfileToUser: async (profile) => {
 				const existingEmail = (profile as { user?: { email?: string } }).user?.email;
 				const { email, emailVerified } = resolveOAuthEmail(
