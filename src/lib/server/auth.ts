@@ -10,6 +10,40 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { lastLoginMethod } from "better-auth/plugins";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 
+const NO_EMAIL_DOMAIN = "no-email.local";
+
+function isPlaceholderEmail(email: string | null | undefined): boolean {
+	return typeof email === "string" && email.endsWith(`@${NO_EMAIL_DOMAIN}`);
+}
+
+function resolveOAuthEmail(
+	provider: "discord" | "github",
+	providerId: string | number,
+	profileEmail?: string | null,
+	existingUserEmail?: string | null
+): { email: string; emailVerified: boolean } {
+	const normalizedProfileEmail = profileEmail?.trim().toLowerCase();
+
+	if (normalizedProfileEmail) {
+		return {
+			email: normalizedProfileEmail,
+			emailVerified: true
+		};
+	}
+
+	if (existingUserEmail && !isPlaceholderEmail(existingUserEmail)) {
+		return {
+			email: existingUserEmail,
+			emailVerified: true
+		};
+	}
+
+	return {
+		email: `${provider}_${providerId}@${NO_EMAIL_DOMAIN}`,
+		emailVerified: false
+	};
+}
+
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
 		provider: "pg",
@@ -60,13 +94,21 @@ export const auth = betterAuth({
 			prompt: "consent",
 			overrideUserInfoOnSignIn: true,
 			disableDefaultScope: true,
-			scope: ["identify"],
+			scope: ["identify", "email"],
 			mapProfileToUser: async (profile) => {
+				const existingEmail = (profile as { user?: { email?: string } }).user?.email;
+				const { email, emailVerified } = resolveOAuthEmail(
+					"discord",
+					profile.id,
+					profile.email,
+					existingEmail
+				);
+
 				return {
 					username: profile.username,
 					name: profile.global_name || profile.username,
-					email: `discord_${profile.id}@no-email.local`,
-					emailVerified: false
+					email,
+					emailVerified: profile.verified === true ? emailVerified : false
 				};
 			}
 		},
@@ -75,13 +117,21 @@ export const auth = betterAuth({
 			clientSecret: env.GITHUB_CLIENT_SECRET,
 			prompt: "consent",
 			disableDefaultScope: true,
-			scope: ["read:user"],
+			scope: ["read:user", "user:email"],
 			mapProfileToUser: async (profile) => {
+				const existingEmail = (profile as { user?: { email?: string } }).user?.email;
+				const { email, emailVerified } = resolveOAuthEmail(
+					"github",
+					profile.id,
+					profile.email,
+					existingEmail
+				);
+
 				return {
 					username: profile.login,
 					name: profile.name || profile.login,
-					email: `github_${profile.id}@no-email.local`,
-					emailVerified: false
+					email,
+					emailVerified
 				};
 			}
 		}
