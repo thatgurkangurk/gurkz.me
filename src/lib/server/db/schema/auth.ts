@@ -1,13 +1,10 @@
-import { sql } from "drizzle-orm";
 import { relations } from "drizzle-orm/_relations";
 import { boolean, index, integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
-
-import { permissionsEnum } from "./permission";
 
 export const user = pgTable("user", {
 	id: text("id").primaryKey(),
 	name: text("name").notNull(),
-	email: text("email").notNull().unique(),
+	email: text("email").unique(),
 	emailVerified: boolean("email_verified").default(false).notNull(),
 	image: text("image"),
 	createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -16,10 +13,7 @@ export const user = pgTable("user", {
 		.$onUpdate(() => /* @__PURE__ */ new Date())
 		.notNull(),
 	username: text("username").notNull().unique(),
-	permissions: permissionsEnum()
-		.array()
-		.default(sql`ARRAY['DEFAULT'::permission]`)
-		.notNull(),
+	permissions: text("permissions").array().default(["DEFAULT"]).notNull(),
 	admin: boolean("admin").default(false).notNull()
 });
 

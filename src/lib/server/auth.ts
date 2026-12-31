@@ -17,7 +17,7 @@ export const auth = betterAuth({
 	}),
 	account: {
 		accountLinking: {
-			disableImplicitLinking: false
+			disableImplicitLinking: true
 		},
 		identityStrategy: "provider-id"
 	},
@@ -59,11 +59,14 @@ export const auth = betterAuth({
 			clientSecret: env.DISCORD_CLIENT_SECRET,
 			prompt: "consent",
 			overrideUserInfoOnSignIn: true,
+			disableDefaultScope: true,
+			scope: ["identify"],
 			mapProfileToUser: async (profile) => {
-				console.debug("profile", profile);
 				return {
 					username: profile.username,
-					name: profile.global_name || profile.username
+					name: profile.global_name || profile.username,
+					email: `discord_${profile.id}@no-email.local`,
+					emailVerified: false
 				};
 			}
 		},
@@ -71,10 +74,14 @@ export const auth = betterAuth({
 			clientId: env.GITHUB_CLIENT_ID,
 			clientSecret: env.GITHUB_CLIENT_SECRET,
 			prompt: "consent",
+			disableDefaultScope: true,
+			scope: ["read:user"],
 			mapProfileToUser: async (profile) => {
 				return {
 					username: profile.login,
-					name: profile.name
+					name: profile.name || profile.login,
+					email: `github_${profile.id}@no-email.local`,
+					emailVerified: false
 				};
 			}
 		}
